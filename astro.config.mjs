@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://insightflo.co',
+  site: 'https://insightflo.si',
   integrations: [sitemap()],
   i18n: {
     defaultLocale: 'ko',

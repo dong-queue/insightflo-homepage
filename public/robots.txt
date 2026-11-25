@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://insightflo.co/sitemap-index.xml
+Sitemap: https://insightflo.si/sitemap-index.xml

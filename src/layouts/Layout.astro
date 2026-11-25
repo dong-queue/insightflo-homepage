@@ -18,7 +18,7 @@ const lang = (Astro.currentLocale as Lang) ?? defaultLang;
 const t = useTranslations(lang);
 const desc: string = description ?? t('meta.homeDescription');
 
-const site = Astro.site ?? new URL('https://insightflo.co');
+const site = Astro.site ?? new URL('https://insightflo.si');
 const base = (Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/').replace(/\/?$/, '/');
 const koHref = new URL(base, site).href;
 const enHref = new URL('/en' + (base === '/' ? '/' : base), site).href;
@@ -30,7 +30,7 @@ const organization = {
   '@type': 'Organization',
   name: 'InsightFlo',
   alternateName: '인사이트플로',
-  url: 'https://insightflo.co/',
+  url: 'https://insightflo.si/',
   logo: new URL('/apple-touch-icon.png', site).href,
   email: links.email,
   foundingDate: '2025-06-16',
