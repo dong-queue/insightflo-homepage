@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsightFlo — Company Introduction</title>
+<style>
+  :root {
+    --paper: #faf8f3;
+    --ink: #1c1a16;
+    --ink-soft: #5c564b;
+    --stamp: #c53d2a;
+    --night: #17150f;
+    --night-ink: #efe9dc;
+    --line: #d8d2c4;
+    --mono: "SF Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #111; overflow: hidden; }
+  body { font-family: "Pretendard", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  .stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .deck { position: relative; width: 1920px; height: 1080px; background: var(--paper); transform-origin: center center; flex: none; }
+  .slide { position: absolute; inset: 0; padding: 110px 130px; display: none; flex-direction: column; }
+  .slide.on { display: flex; }
+  .slide.dark { background: var(--night); color: var(--night-ink); }
+  .kicker { font-family: var(--mono); font-size: 20px; letter-spacing: .08em; color: var(--stamp); margin-bottom: 34px; }
+  .dark .kicker { color: #e0765f; }
+  h1 { font-size: 88px; line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }
+  h2 { font-size: 62px; line-height: 1.16; font-weight: 800; letter-spacing: -0.02em; max-width: 1500px; }
+  h2 .accent { color: var(--stamp); }
+  .dark h2 .accent { color: #e0765f; }
+  .sub { font-size: 28px; line-height: 1.55; color: var(--ink-soft); margin-top: 30px; max-width: 1300px; }
+  .dark .sub { color: #a89f8c; }
+  .body-row { display: flex; gap: 70px; margin-top: 64px; flex: 1; align-items: flex-start; }
+  .col { flex: 1; min-width: 0; }
+  .pagenum { position: absolute; bottom: 48px; right: 130px; font-family: var(--mono); font-size: 18px; color: var(--ink-soft); }
+  .dark .pagenum { color: #7d7666; }
+  .brandmark { position: absolute; bottom: 44px; left: 130px; font-family: var(--mono); font-size: 18px; color: var(--ink-soft); }
+  .dark .brandmark { color: #7d7666; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .bignum { font-family: var(--mono); font-size: 96px; font-weight: 700; line-height: 1; color: var(--stamp); }
+  .dark .bignum { color: #e0765f; }
+  .bignum-label { font-size: 22px; color: var(--ink-soft); margin-top: 14px; line-height: 1.45; }
+  .dark .bignum-label { color: #a89f8c; }
+  .statgrid { display: flex; gap: 60px; margin-top: 70px; }
+  .statgrid > div { flex: 1; border-top: 3px solid var(--ink); padding-top: 26px; }
+  .dark .statgrid > div { border-top-color: var(--night-ink); }
+  .quote-box { border-left: 5px solid var(--stamp); padding: 10px 0 10px 34px; font-size: 34px; line-height: 1.5; font-weight: 600; max-width: 900px; }
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 60px; }
+  .flowstep { flex: 1; border: 2px solid var(--line); background: #fff; padding: 26px 22px; position: relative; }
+  .flowstep + .flowstep { border-left: none; }
+  .flowstep .fs-num { font-family: var(--mono); font-size: 16px; color: var(--stamp); }
+  .flowstep .fs-title { font-size: 24px; font-weight: 700; margin-top: 10px; line-height: 1.3; }
+  .flowstep .fs-desc { font-size: 17px; color: var(--ink-soft); margin-top: 10px; line-height: 1.5; }
+  .flowstep.gate { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+  .flowstep.gate .fs-num, .flowstep.gate .fs-desc { color: #ffd9d2; }
+  .card { border: 2px solid var(--line); background: #fff; padding: 34px 36px; }
+  .card h3 { font-size: 26px; font-weight: 700; margin-bottom: 14px; }
+  .card p { font-size: 20px; line-height: 1.55; color: var(--ink-soft); }
+  .dark .card { background: #211e16; border-color: #3a352a; }
+  .dark .card p { color: #a89f8c; }
+  .loop { display: flex; gap: 26px; margin-top: 56px; align-items: stretch; }
+  .loopstep { flex: 1; border-top: 3px solid var(--night-ink); padding-top: 22px; }
+  .loopstep .ls-num { font-family: var(--mono); font-size: 15px; color: #e0765f; }
+  .loopstep .ls-title { font-size: 23px; font-weight: 700; margin-top: 8px; }
+  .loopstep .ls-desc { font-size: 16.5px; color: #a89f8c; margin-top: 10px; line-height: 1.5; }
+  ul.rows { list-style: none; margin-top: 46px; }
+  ul.rows li { display: flex; gap: 26px; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 24px; align-items: baseline; }
+  ul.rows li .rn { font-family: var(--mono); font-size: 19px; color: var(--stamp); flex: none; width: 46px; }
+  ul.rows li b { font-weight: 700; }
+  .dark ul.rows li { border-bottom-color: #3a352a; }
+  .chart-wrap { margin-top: 50px; }
+  table.rc { border-collapse: collapse; margin-top: 44px; width: 100%; max-width: 1150px; }
+  table.rc th, table.rc td { border-bottom: 1px solid var(--line); text-align: left; padding: 18px 20px; font-size: 22px; }
+  table.rc th { font-family: var(--mono); font-size: 17px; color: var(--ink-soft); font-weight: 500; }
+  table.rc td.num, table.rc th.num { text-align: right; }
+  table.rc td.num { font-family: var(--mono); font-size: 24px; font-weight: 600; }
+  table.rc tr.hl td { color: var(--stamp); font-weight: 700; }
+  .foot-note { margin-top: auto; font-size: 17px; color: var(--ink-soft); font-family: var(--mono); }
+  .dark .foot-note { color: #7d7666; }
+  .contact-big { font-size: 54px; font-weight: 800; margin-top: 18px; }
+  .contact-big a { color: var(--stamp); text-decoration: none; }
+  .clabel { font-family: var(--mono); font-size: 17px; color: var(--ink-soft); margin-top: 44px; letter-spacing: .05em; }
+  .tagline-cover { font-size: 30px; color: var(--ink-soft); margin-top: 36px; max-width: 1200px; line-height: 1.55; }
+  .cover-meta { margin-top: auto; display: flex; gap: 80px; font-family: var(--mono); font-size: 20px; color: var(--ink-soft); }
+  .cover-meta b { color: var(--ink); font-weight: 600; }
+  .hint { position: fixed; bottom: 14px; right: 18px; color: #666; font: 12px var(--mono); z-index: 10; }
+  @media print { .hint { display: none; } }
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="slide on">
+  <div class="kicker">INSIGHTFLO — COMPANY INTRODUCTION</div>
+  <h1>AI agents you can<br>watch, verify, and trust.</h1>
+  <p class="tagline-cover"><b>paperwork</b> is an open-source workflow execution engine that places AI agents into real office work — every step recorded as evidence, every irreversible action waiting for human approval.</p>
+  <div class="cover-meta">
+    <span><b>Dongkyoo Kwak</b> · Founder</span>
+    <span>Seoul, South Korea</span>
+    <span><b>insightflo.si</b></span>
+    <span>inflo@insightflo.si</span>
+  </div>
+  <div class="pagenum num">01 / 09</div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide dark">
+  <div class="kicker">01 · THE PROBLEM</div>
+  <h2>&ldquo;Done.&rdquo;<br><span class="accent">Can you trust that?</span></h2>
+  <p class="sub">Agents report outcomes. But what they did — and what they checked — never makes it into the report. When we ran real work on agents, verification and judgment failures were the single largest class of bugs we hit.</p>
+  <div class="statgrid">
+    <div><div class="bignum num">143</div><div class="bignum-label">bug fixes about verification &amp; judgment — the largest category in our runtime</div></div>
+    <div><div class="bignum num">92</div><div class="bignum-label">fixes for stalls &amp; recovery — agents silently stopping mid-work</div></div>
+    <div><div class="bignum num">75</div><div class="bignum-label">fixes for execution signals — knowing what is actually running</div></div>
+  </div>
+  <div class="foot-note">Source: papercompany-runtime fix log, 2026 · duplicates included · company records</div>
+  <div class="pagenum num">02 / 09</div>
+</section>
+
+<!-- 3 ANSWER -->
+<section class="slide">
+  <div class="kicker">02 · THE PRODUCT</div>
+  <h2>If agents are the staff,<br>paperwork is <span class="accent">the company.</span></h2>
+  <p class="sub">A human sits in the CEO seat. Agents receive roles and missions. Work is split into steps, each step leaves evidence — and anything irreversible waits for a person.</p>
+  <div class="flow">
+    <div class="flowstep"><div class="fs-num">01</div><div class="fs-title">Define the work</div><div class="fs-desc">Steps and the agent for each step</div></div>
+    <div class="flowstep"><div class="fs-num">02</div><div class="fs-title">Execute</div><div class="fs-desc">Claude Code, Codex, Gemini — attach per step</div></div>
+    <div class="flowstep"><div class="fs-num">03</div><div class="fs-title">Check artifacts</div><div class="fs-desc">No output means not complete</div></div>
+    <div class="flowstep"><div class="fs-num">04</div><div class="fs-title">Review</div><div class="fs-desc">Rejection returns to that step — earlier attempts kept</div></div>
+    <div class="flowstep gate"><div class="fs-num">05</div><div class="fs-title">Human approval</div><div class="fs-desc">Deploys, deletes, external sends stop here</div></div>
+    <div class="flowstep"><div class="fs-num">06</div><div class="fs-title">Deliver &amp; archive</div><div class="fs-desc">Artifact and record stay together</div></div>
+  </div>
+  <div class="foot-note">MIT open source · currently being renamed from papercompany-runtime to paperwork</div>
+  <div class="pagenum num">03 / 09</div>
+</section>
+
+<!-- 4 EVIDENCE GATE -->
+<section class="slide">
+  <div class="kicker">03 · HOW IT WORKS</div>
+  <h2>No evidence,<br>no <span class="accent">completion.</span></h2>
+  <div class="body-row">
+    <div class="col">
+      <ul class="rows">
+        <li><span class="rn">—</span><span><b>No artifact, no submission.</b> An agent cannot mark work complete without its output and execution record.</span></li>
+        <li><span class="rn">—</span><span><b>Failed QA means rework.</b> The loop returns to the step; earlier attempts are never erased.</span></li>
+        <li><span class="rn">—</span><span><b>Interrupted means resumable.</b> The DAG workflow engine restarts exactly where it stopped.</span></li>
+      </ul>
+    </div>
+    <div class="col" style="flex: 0 0 560px;">
+      <div class="card">
+        <h3>In-house DAG workflow engine</h3>
+        <p><span class="num" style="font-size:34px; font-weight:700; color: var(--stamp);">130</span> engine files · <span class="num" style="font-size:34px; font-weight:700; color: var(--stamp);">931</span> test files · resume &amp; recovery built in — written because no existing tool modeled evidence the way a company needs it.</p>
+      </div>
+      <div class="card" style="margin-top: 30px;">
+        <h3>Budget &amp; permission boundaries</h3>
+        <p>Deploys, pushes, deletes, and external sends sit outside default agent authority. Per-agent budget limits stop execution when crossed.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum num">04 / 09</div>
+</section>
+
+<!-- 5 TRUST LOOP -->
+<section class="slide dark">
+  <div class="kicker">04 · WHY IT KEEPS WORKING</div>
+  <h2>Not one device —<br><span class="accent">each part verifies the others.</span></h2>
+  <div class="loop">
+    <div class="loopstep"><div class="ls-num">01</div><div class="ls-title">Workflow</div><div class="ls-desc">DAG engine assigns the work, resumes from interruption</div></div>
+    <div class="loopstep"><div class="ls-num">02</div><div class="ls-title">Monitor</div><div class="ls-desc">Execution signals detect stalls — 92 recovery fixes</div></div>
+    <div class="loopstep"><div class="ls-num">03</div><div class="ls-title">Evidence</div><div class="ls-desc">No artifact, no record — no completion</div></div>
+    <div class="loopstep"><div class="ls-num">04</div><div class="ls-title">QA loop</div><div class="ls-desc">26 QA module files — rejection means rework</div></div>
+    <div class="loopstep"><div class="ls-num">05</div><div class="ls-title">Self-improvement</div><div class="ls-desc">Failure wiki, 56 files in git — the next agent reads it first</div></div>
+  </div>
+  <p class="sub" style="margin-top: 64px;">A failure is written into the wiki, turned into a rule, and the next agent reads that rule before starting. The same mistake becomes impossible to repeat silently.</p>
+  <div class="foot-note">Source: company records · github.com/insightflo/paperwork-runtime</div>
+  <div class="pagenum num">05 / 09</div>
+</section>
+
+<!-- 6 REAL OPERATIONS -->
+<section class="slide">
+  <div class="kicker">05 · PROOF — NOT A DEMO</div>
+  <h2>It runs our own business,<br><span class="accent">every day.</span></h2>
+  <p class="sub">Market briefings, consulting proposals, news production, a tax knowledge portal — real operations of the founder's own business run on paperwork. Pilot of the tax portal prototype, August 12, 2026:</p>
+  <table class="rc">
+    <tr><th>TAX PORTAL PILOT — TEST RUN</th><th class="num">COUNT</th></tr>
+    <tr><td>Cases executed</td><td class="num">16</td></tr>
+    <tr><td>Cases with artifacts produced</td><td class="num">16</td></tr>
+    <tr><td>Cases with execution records</td><td class="num">16</td></tr>
+    <tr><td>Paused for human review</td><td class="num">13</td></tr>
+    <tr><td>Delivered after internal approval</td><td class="num">3</td></tr>
+    <tr class="hl"><td>Finished without evidence</td><td class="num">0</td></tr>
+  </table>
+  <div class="foot-note">Synthetic data only — no real filings. Incomplete facts or unsupported calculations stopped instead of guessing.</div>
+  <div class="pagenum num">06 / 09</div>
+</section>
+
+<!-- 7 TRACTION -->
+<section class="slide">
+  <div class="kicker">06 · TRACTION</div>
+  <h2>Built in the open,<br><span class="accent">1,031 commits this year.</span></h2>
+  <div class="body-row">
+    <div class="col" style="flex: 1.4;">
+      <div class="chart-wrap">
+        <svg width="780" height="420" viewBox="0 0 780 420" font-family="SF Mono, ui-monospace, Menlo, monospace">
+          <line x1="60" y1="360" x2="750" y2="360" stroke="#d8d2c4" stroke-width="2"/>
+          <!-- bar scale: max 352 -> 300px -->
+          <g font-size="17" fill="#5c564b">
+            <rect x="80"  y="316" width="70" height="44"  fill="#c53d2a" opacity="0.85"/><text x="115" y="398" text-anchor="middle">Apr</text><text x="115" y="306" text-anchor="middle" fill="#1c1a16" font-weight="700">52</text>
+            <rect x="190" y="311" width="70" height="49"  fill="#c53d2a" opacity="0.85"/><text x="225" y="398" text-anchor="middle">May</text><text x="225" y="301" text-anchor="middle" fill="#1c1a16" font-weight="700">58</text>
+            <rect x="300" y="145" width="70" height="215" fill="#c53d2a" opacity="0.85"/><text x="335" y="398" text-anchor="middle">Jun</text><text x="335" y="135" text-anchor="middle" fill="#1c1a16" font-weight="700">253</text>
+            <rect x="410" y="61"  width="70" height="299" fill="#c53d2a" opacity="0.85"/><text x="445" y="398" text-anchor="middle">Jul</text><text x="445" y="51"  text-anchor="middle" fill="#1c1a16" font-weight="700">352</text>
+            <rect x="520" y="254" width="70" height="106" fill="#c53d2a" opacity="0.85"/><text x="555" y="398" text-anchor="middle">Aug</text><text x="555" y="244" text-anchor="middle" fill="#1c1a16" font-weight="700">125</text>
+            <rect x="630" y="198" width="70" height="162" fill="#c53d2a" opacity="0.85"/><text x="665" y="398" text-anchor="middle">Sep</text><text x="665" y="188" text-anchor="middle" fill="#1c1a16" font-weight="700">191</text>
+          </g>
+          <text x="60" y="30" font-size="15" fill="#5c564b">commits / month — papercompany-runtime, 2026 (total 1,031)</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <ul class="rows" style="margin-top: 20px;">
+        <li><span class="rn">—</span><span><b>MIT open source</b> — github.com/insightflo/paperwork-runtime</span></li>
+        <li><span class="rn">—</span><span><b>Agent-agnostic</b> — Claude Code, Codex, Gemini attach per step</span></li>
+        <li><span class="rn">—</span><span><b>Every defect became a rule</b> — verification, recovery, signals, conflicts</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pagenum num">07 / 09</div>
+</section>
+
+<!-- 8 WHY DAYTONA -->
+<section class="slide dark">
+  <div class="kicker">07 · WHY DAYTONA</div>
+  <h2>Agent steps execute untrusted code.<br><span class="accent">They need a room of their own.</span></h2>
+  <p class="sub">Every workflow step in paperwork is a small, untrusted workload: generated code, file processing, data transforms. They must run isolated, start fast, pause when a human review intervenes — and disappear when done.</p>
+  <div class="body-row">
+    <div class="col card"><h3>One sandbox per step</h3><p>Isolation per unit of work, not per service — blast radius of any agent mistake shrinks to a single disposable environment.</p></div>
+    <div class="col card"><h3>Pause for human gates</h3><p>Approval steps can wait hours. Sandboxes that pause and resume fit the evidence-gate model exactly.</p></div>
+    <div class="col card"><h3>Scale with usage</h3><p>As we move from running our own operations to customer pilots, sandbox demand grows per task, not per server.</p></div>
+  </div>
+  <div class="pagenum num">08 / 09</div>
+</section>
+
+<!-- 9 CONTACT -->
+<section class="slide">
+  <div class="kicker">08 · WORK WITH US</div>
+  <h2>A verifiable AI company,<br><span class="accent">built one task at a time.</span></h2>
+  <p class="sub">We start with one piece of your work — designed so that both the process and the result can be verified, then operated together.</p>
+  <div class="clabel">FOUNDER</div>
+  <div class="contact-big">Dongkyoo Kwak</div>
+  <div class="clabel">EMAIL</div>
+  <div class="contact-big"><a href="mailto:inflo@insightflo.si">inflo@insightflo.si</a></div>
+  <div class="clabel">WEB · CODE</div>
+  <div class="contact-big" style="font-size: 40px;"><a href="https://insightflo.si">insightflo.si</a> &nbsp;·&nbsp; <a href="https://github.com/insightflo/paperwork-runtime">github.com/insightflo/paperwork-runtime</a></div>
+  <div class="foot-note">Numbers in this deck come from company records and public repositories · December 2026</div>
+  <div class="pagenum num">09 / 09</div>
+</section>
+
+<div class="brandmark">INSIGHTFLO · paperwork</div>
+</div></div>
+<div class="hint">← → navigate · F fullscreen</div>
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var deck = document.getElementById('deck');
+  var i = 0;
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){ s.classList.toggle('on', k === i); });
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+  }
+  function fit(){
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    deck.style.transform = 'scale(' + s + ')';
+  }
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  if (start >= 1 && start <= slides.length) show(start - 1); else show(0);
+  window.addEventListener('resize', fit); fit();
+  window.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') show(i + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(i - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    }
+  });
+  document.addEventListener('click', function(e){ if (e.target.tagName !== 'A') show(i + 1); });
+})();
+</script>
+</body>
+</html>
