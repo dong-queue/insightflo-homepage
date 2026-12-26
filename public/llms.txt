@@ -1,0 +1,29 @@
+# InsightFlo (인사이트플로)
+
+> InsightFlo is an AI software company in Seoul, South Korea. We deploy watchable AI agents into client operations as Forward Deployed Engineers (FDE) and build paperwork, an open-source (MIT) agent execution system with full audit logs, work product gates, review loops, human approval, and permission/budget controls.
+
+- Website (KR): https://insightflo.si/
+- Website (EN): https://insightflo.si/en/
+- Sitemap: https://insightflo.si/sitemap-index.xml
+- Contact: teo@insightflo.co
+
+## Pages
+
+- [InsightFlo Home (KR)](https://insightflo.si/): FDE 방식 AI 에이전트 현장 배치 및 paperwork 실행 시스템 소개, 운영 사례, FAQ.
+- [회사 소개 (KR)](https://insightflo.si/company/): 인사이트플로 회사 정보(2025년 6월 설립, 서울, 대표 곽동규), FDE 서비스, paperwork, 기술 스택.
+- [InsightFlo Home (EN)](https://insightflo.si/en/): Forward deployed AI agent deployment on paperwork, production case, and FAQ.
+- [Company (EN)](https://insightflo.si/en/company/): Company overview, products and services, production case, and technology stack.
+- [개인정보처리방침 (KR)](https://insightflo.si/privacy/): 사업자 정보 및 개인정보 처리 기준.
+
+## Products & Services
+
+- **FDE AI Workflow Automation**: Diagnose one client workflow on site, move it onto paperwork, verify on real data, and hand it over with operating rules. Built on 20 years of engineering experience in accounting, settlement, and logistics systems.
+- **paperwork**: Watchable, general-purpose agent execution system (MIT license) extending open-source Paperclip with mission-centered execution, work product gates, review loops, human-in-the-loop approvals, and permission/budget controls. Currently transitioning from the `papercompany-runtime` repository.
+- **Production Case (`mock.co.kr`)**: A paperwork workflow researches, writes, and publishes technical news, manuals, and concept guides daily at https://mock.co.kr/.
+
+## Official Channels
+
+- GitHub: https://github.com/insightflo
+- LinkedIn: https://www.linkedin.com/company/insightflo-co/
+- Crunchbase: https://www.crunchbase.com/organization/insightflo
+- YouTube: https://www.youtube.com/@inflo7777
