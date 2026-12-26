@@ -1,0 +1,164 @@
+# InsightFlo (인사이트플로)
+
+> InsightFlo is an AI software company in Seoul, South Korea, founded on June 16, 2025. We deploy watchable AI agents into client operations as Forward Deployed Engineers (FDE) and build paperwork, an open-source (MIT) agent execution system with full audit logs, work product gates, review loops, human approval, and permission/budget controls.
+
+This file expands https://insightflo.si/llms.txt with the text of the live pages. Every statement below is taken from the pages listed under "Pages". Where a figure carries a date, the date is part of the source text.
+
+## Pages
+
+- [InsightFlo Home (KR)](https://insightflo.si/): FDE 방식 AI 에이전트 현장 배치 및 paperwork 실행 시스템 소개, 운영 사례, FAQ.
+- [회사 소개 (KR)](https://insightflo.si/company/): 회사 정보, FDE 서비스, paperwork, 운영 사례, 기술 스택.
+- [InsightFlo Home (EN)](https://insightflo.si/en/): Forward deployed AI agent deployment on paperwork, production case, and FAQ.
+- [Company (EN)](https://insightflo.si/en/company/): Company overview, products and services, production case, and technology stack.
+- [개인정보처리방침 (KR)](https://insightflo.si/privacy/): 사업자 정보 및 개인정보 처리 기준.
+- [Sitemap](https://insightflo.si/sitemap-index.xml)
+
+## Company facts
+
+- Legal name: 인사이트플로 (InsightFlo)
+- Founder / Representative: 곽동규 (Dongkyoo Kwak), Forward Deployed Engineer
+- Founded: 2025-06-16
+- Location: Seoul, South Korea
+- Business registration no.: 820-09-03326
+- Industry: 응용소프트웨어개발업 (application software development, AI software)
+- Website: https://insightflo.si/ (Korean), https://insightflo.si/en/ (English)
+- Contact: teo@insightflo.co
+- One-line description (KR): 인사이트플로(InsightFlo)는 2025년 6월 서울에서 문을 연 AI 소프트웨어 회사입니다. FDE 방식으로 고객 업무 현장에 AI 에이전트를 배치하고, 그 바탕이 되는 에이전트 실행 시스템 paperwork를 직접 만들어 운영합니다.
+- One-line description (EN): InsightFlo (인사이트플로) is an AI software company founded in Seoul in June 2025. We deploy AI agents into client operations as forward deployed engineers, and we build and run paperwork, the agent execution system underneath.
+
+## What InsightFlo does
+
+- Headline (KR): 지켜볼 수 있는 AI 에이전트를 업무 현장에 배치합니다. 모든 단계를 기록으로 남기고, 위험한 일은 사람이 결재해야 실행됩니다.
+- Headline (EN): We deploy AI agents you can watch. Every step is recorded, and nothing risky runs without a person's approval.
+- FDE (Forward Deployed Engineer)는 고객의 업무 현장에서 문제를 찾고, 제품을 붙여 운영까지 만드는 엔지니어입니다.
+- First question asked: "이 업무는 어디서 멈추고, 누가 다시 움직일 수 있습니까?"
+
+### Engagement steps
+
+1. 현장 진단: 흐름, 데이터, 예외, 운영 책임 네 칸으로 업무 지도를 그립니다.
+2. 배치: 업무 하나를 paperwork 위에 옮깁니다. 규칙은 코드에, 판단은 에이전트에, 위험한 결정은 사람에게 맡깁니다.
+3. 검증 운영: 실제 데이터로 함께 운영하고, 멈춘 건은 사람이 확인해 규칙으로 남깁니다.
+4. 이관: 운영 기준과 권한, 기록을 인계합니다. 시스템은 귀사 서버에 남습니다.
+
+## paperwork
+
+- Definition (KR): 에이전트는 "완료했습니다"라고 보고하지만, 무엇을 했고 무엇을 검사했는지는 남기지 않습니다. paperwork는 업무를 단계로 나눠 맡기고, 단계마다 증거를 남기는 범용 에이전트 실행 시스템입니다.
+- Definition (EN): paperwork, a general purpose agent execution system, splits work into steps and keeps evidence at each one.
+- Base and license: 오픈소스 Paperclip을 기반으로 미션 중심 실행, 산출물 게이트, 검토 루프, 사람 결재, 권한과 예산 통제를 더해 확장했습니다. MIT 라이선스이며, 현재 papercompany-runtime 저장소에서 paperwork로 이름을 바꾸고 있습니다.
+- Repository: https://github.com/insightflo/papercompany-runtime
+- How it works (Korean overview): https://an.mock.co.kr/
+- Principle: 증거 없이는 완료하지 않고, 결재 없이는 실행하지 않습니다.
+
+### Execution steps
+
+1. 업무 정의: 단계와 담당 에이전트를 정합니다.
+2. 단계 실행: 도구와 에이전트가 순서대로 일합니다.
+3. 산출물 확인: 결과물이 없으면 완료할 수 없습니다.
+4. 검토: 반려되면 해당 단계로 돌아갑니다. 반려되면 이전 시도를 남긴 채 다시 실행합니다.
+5. 사람 결재: 되돌리기 어려운 일은 여기서 기다립니다.
+6. 전달과 보관: 산출물과 기록을 함께 남깁니다.
+
+### Properties
+
+- 안전하게: 배포, 삭제, 외부 발송은 기본 권한 밖에 있습니다. 에이전트별 예산 한도를 넘으면 실행이 멈춥니다.
+- 지켜볼 수 있게: 단계마다 실행 기록과 산출물이 남습니다. 재작업해도 이전 시도는 지우지 않습니다.
+- 어떤 업무든: 단계마다 Claude Code, Codex, Gemini 같은 에이전트를 골라 붙입니다. 쓰고 계신 ERP는 그대로 둡니다.
+- Models: Claude Code, Codex, Gemini 등 에이전트 어댑터 9개를 지원하며, 단계마다 다른 모델을 사용할 수 있습니다.
+
+### Technology
+
+TypeScript (React, Node.js), PostgreSQL, 워크플로 DAG 실행 엔진, 에이전트 어댑터(Claude Code, Codex, Gemini 등), S3 호환 산출물 저장소, Docker, GitHub Actions, Oracle Cloud, Cloudflare.
+
+## Production case: mock.co.kr
+
+- paperwork 위의 워크플로가 AI 뉴스 사이트 mock.co.kr의 글을 매일 리서치하고 작성해 발행합니다.
+- Figure stated on the live pages: "mock.co.kr에 2026년 6월부터 1,762편을 발행했습니다. 2026년 12월 26일 사이트맵 기준이며, 가장 이른 글은 6월 10일자입니다." (EN: "1,762 posts on mock.co.kr since June 2026. Sitemap count on December 26, 2026; the earliest post is dated June 10.")
+- Current sitemap count, verified 2026-12-26: https://mock.co.kr/public/sitemap.xml lists 1,762 article URLs (운영 매뉴얼 1,044, 개념 정리 272, 테크 스카웃 180, 테크 뉴스 177, 테크블로그 89). The pages carry the same 1,762 count, verified 2026-12-26.
+- mock.co.kr describes itself as: 기술 뉴스·AI 운영 매뉴얼·테크블로그 아카이브 | MANUAL ONBOARDING (mock.co.kr). Operator stated on https://mock.co.kr/privacy: 인사이트플로(InsightFlo).
+- Other internal operations on paperwork: 시장 브리핑, 제안서, 영업 접수, 뉴스 발행, 세무 지식 정리.
+
+### Tax portal prototype test run (2026-08-12)
+
+- 실행한 사례 16건, 산출물이 남은 사례 16건, 실행 기록이 남은 사례 16건, 내부 승인 후 전달 3건, 사람 검토로 멈춤 13건(검토 대기), 증거 없이 끝난 사례 0건.
+- 사실이 불완전하거나 지원하지 않는 계산은 추측하지 않고 멈췄습니다. 외부 기관 연계는 합성 데이터여서 실제 신고는 없었습니다.
+
+### Judgment layer observation
+
+- 판단 계층을 붙이자 토큰이 72.8% 줄었습니다. 규칙은 코드가, 짧은 판단은 판단 전용 모델이, 산출 작업은 에이전트가 맡도록 나눴습니다.
+- Same job, run once each way: 총 토큰 29.31M vs 7.98M, 비용 $24.80 vs $7.54, 사용자 대기 536초 vs 394초, LLM 호출 232회 vs 64회.
+- Caveat stated on the page: 1회 관측이므로 품질이 같다는 증거는 아닙니다. 결과물의 판단 항목은 10개 중 9개가 같았습니다.
+
+## Founder
+
+곽동규, 인사이트플로 대표, FDE. AICPA (미국 공인회계사). 국민대학교 비즈니스IT 석사. LinkedIn: https://www.linkedin.com/in/dongkyookwak
+
+- 2025~ InsightFlo: paperwork를 만들어 운영하고, 고객 업무에 에이전트를 배치합니다.
+- 2022~2025 LX Pantos 디지털혁신팀: API Gateway와 Developer Portal 구축·운영, 브라질 적하목록 신고 자동화, AI 챗봇 시범 사업의 지식베이스 전환.
+- 2017~2022 Biznent: 자체 회계 플랫폼을 처음부터 설계해 출시하고 AWS에서 운영.
+- 2004~2009, 2011~2017 LG CNS: GS리테일 배달 정산 PM, 다이소 관리회계와 수협 예산회계 파트 리더, GS홈쇼핑 SAP 결제 정산.
+
+## Client work listed on the site
+
+- 새봄컨설팅 웹사이트 (수출 인증·허가 전문 관세사 사무소): 서비스 소개와 견적 문의 화면. 완료. https://www.newbom.co.kr
+- 관세 신고서 AI 작성 시스템 (새봄컨설팅): AI가 수출입 신고서 초안을 작성하고 관세사가 검토합니다. 진행 중.
+- 무인 출력 플랫폼 웹 (고객사 비공개): 다국어 화면, 업로드 보안 검사, 외부 서비스 연동, 운영 배포. 
+
+## FAQ (Korean, as published on https://insightflo.si/)
+
+**FDE 방식은 일반 외주 개발과 무엇이 다릅니까?**
+요구사항 문서를 받아 개발하는 데서 시작하지 않습니다. 담당자 곁에서 업무가 실제로 어디서 멈추는지 확인하고, 만든 뒤에도 실제 데이터로 함께 운영하며 고칩니다. 운영 기준까지 인계해야 끝납니다.
+
+**어떤 업무부터 맡기는 것이 좋습니까?**
+반복되고, 판단 기준이 있으며, 틀리면 사람이 바로 알아챌 수 있는 업무가 좋습니다. 정산 대사, 신고서 초안, 정기 보고서, 문서 분류 같은 일입니다. 처음에는 업무 하나만 고릅니다.
+
+**에이전트가 틀리면 어떻게 됩니까?**
+산출물이 없으면 완료로 처리되지 않고, 검토에서 반려되면 해당 단계로 돌아가 다시 수행합니다. 사실이 불완전하면 추측하지 않고 사람 검토 단계에서 멈춥니다. 세무 포털 시제품 시험 실행에서는 16건 중 13건이 이렇게 멈췄습니다.
+
+**회사 데이터가 밖으로 나가지 않을까 걱정됩니다.**
+paperwork는 귀사 서버에 설치해 사용할 수 있습니다. 어떤 AI 모델에 어떤 데이터를 보낼지는 처음에 함께 정하고, 외부 발송은 기본 권한 밖에 둡니다.
+
+**지금 쓰는 시스템을 바꿔야 합니까?**
+아닙니다. ERP나 그룹웨어 같은 기존 시스템은 그대로 두고, 그 위에서 에이전트 작업을 관리합니다. paperwork는 MIT 오픈소스이므로 계약이 끝나도 시스템은 귀사에 남습니다.
+
+**비용과 기간은 어떻게 정합니까?**
+첫 상담은 무료입니다. 업무 하나를 정해 현장 진단을 하고, 그 결과로 범위와 견적을 드립니다. 진단은 보통 1~2주 걸립니다.
+
+**어떤 AI 모델을 사용합니까?**
+Claude Code, Codex, Gemini 등 에이전트 어댑터 9개를 지원하며, 단계마다 다른 모델을 사용할 수 있습니다. 특정 모델에 묶이지 않도록 만듭니다.
+
+**어떤 업종과 회사 규모에 적합합니까?**
+회계, 정산, 물류, 관세 업무는 용어 설명 없이 바로 시작할 수 있습니다. AI를 처음 도입하는 중소기업부터, 시범 사업은 해 봤지만 운영 구조가 필요한 기업까지 함께합니다.
+
+## FAQ (English, as published on https://insightflo.si/en/)
+
+**How is the FDE approach different from outsourced development?**
+It does not start from a requirements document. I sit with the people doing the work and find where it actually stops. After building, we run it on real data together and fix what breaks. It is finished when the operating rules are handed over.
+
+**Which work should we start with?**
+Work that repeats, follows clear criteria, and where a person would notice a mistake right away: settlement reconciliation, declaration drafts, recurring reports, document sorting. We start with a single workflow.
+
+**What happens when an agent gets it wrong?**
+Without a work product, nothing counts as complete. Rejected work goes back to its step and runs again. When facts are incomplete, it stops for human review instead of guessing. In the tax portal prototype test run, 13 of 16 cases stopped this way.
+
+**Will our data leave the company?**
+paperwork can be installed on your own servers. We decide together, up front, which AI models may receive which data, and outbound sending stays outside default permissions.
+
+**Do we have to replace our current systems?**
+No. Your ERP and groupware stay in place, and agent work is managed on top of them. paperwork is MIT licensed, so the system stays with you after the engagement ends.
+
+**How are cost and timeline set?**
+The first consultation is free. We pick one workflow and run a field diagnosis, and the scope and quote come from that. A diagnosis usually takes one to two weeks.
+
+**Which AI models do you use?**
+It supports nine agent adapters, including Claude Code, Codex and Gemini, and each step can use a different model. It is built so you are not tied to one model.
+
+**Which industries and company sizes fit?**
+Accounting, settlement, logistics and customs work can start without a vocabulary lesson. We work with small companies adopting AI for the first time and with companies that ran pilots but need an operating structure.
+
+## Official channels
+
+- GitHub: https://github.com/insightflo
+- LinkedIn company: https://www.linkedin.com/company/insightflo-co/
+- Crunchbase: https://www.crunchbase.com/organization/insightflo
+- YouTube: https://www.youtube.com/@inflo7777
+- mock.co.kr: https://mock.co.kr/

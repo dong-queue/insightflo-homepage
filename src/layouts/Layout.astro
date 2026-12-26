@@ -25,9 +25,10 @@ const enHref = new URL('/en' + (base === '/' ? '/' : base), site).href;
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(t('meta.ogImage'), site).href;
 
+const organizationId = 'https://insightflo.si/#organization';
 const organization = {
-  '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': organizationId,
   name: 'InsightFlo',
   alternateName: '인사이트플로',
   url: 'https://insightflo.si/',
@@ -44,7 +45,32 @@ const organization = {
   },
   sameAs: [links.github, links.linkedinCompany, links.youtube, links.crunchbase],
 };
-const jsonLd = [organization, ...schema];
+const website = {
+  '@type': 'WebSite',
+  '@id': 'https://insightflo.si/#website',
+  name: 'InsightFlo',
+  alternateName: '인사이트플로',
+  url: 'https://insightflo.si/',
+  inLanguage: ['ko', 'en'],
+  publisher: { '@id': organizationId },
+};
+const paperwork = {
+  '@type': 'SoftwareApplication',
+  '@id': 'https://insightflo.si/#paperwork',
+  name: 'paperwork',
+  applicationCategory: 'BusinessApplication',
+  description: '안전하면서 지켜볼 수 있는 범용 에이전트 실행 시스템입니다. 오픈소스 Paperclip을 기반으로 미션 중심 실행, 산출물 게이트, 검토 루프, 사람 결재, 권한과 예산 통제를 더해 확장했습니다. MIT 라이선스이며, 현재 papercompany-runtime 저장소에서 paperwork로 이름을 바꾸고 있습니다.',
+  url: links.repo,
+  license: 'https://opensource.org/license/mit',
+  isAccessibleForFree: true,
+  author: { '@id': organizationId },
+  publisher: { '@id': organizationId },
+};
+const entityPages = new Set(['/', '/en/', '/company/', '/en/company/']);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': entityPages.has(Astro.url.pathname) ? [organization, website, paperwork] : [organization],
+};
 ---
 
 <!doctype html>
@@ -139,6 +165,9 @@ const jsonLd = [organization, ...schema];
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {schema.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
   </head>
   <body>
     <a class="skip-link" href="#main">{t('skip')}</a>
