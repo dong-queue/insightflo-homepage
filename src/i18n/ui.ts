@@ -104,8 +104,8 @@ const ko = {
     title: '제 사업부터 이 위에서 운영합니다',
     lead: `시연용이 아니라 매일 돌아가는 업무입니다. 시장 브리핑, 제안서, 영업 접수, 뉴스 발행, 세무 지식 정리가 ${P} 위에서 운영됩니다.`,
     media: {
-      title: 'mock.co.kr에 2026년 6월부터 1,762편을 발행했습니다',
-      note: '2026년 12월 26일 사이트맵 기준이며, 가장 이른 글은 6월 10일자입니다. 리서치부터 발행까지 워크플로가 매일 처리합니다.',
+      title: 'mock.co.kr에 2026년 6월부터 1,795편을 발행했습니다',
+      note: '2026년 12월 29일 사이트맵 기준이며, 가장 이른 글은 6월 10일자입니다. 리서치부터 발행까지 워크플로가 매일 처리합니다.',
       alt: `${P} 워크플로가 매일 발행하는 AI 뉴스 사이트 mock.co.kr의 첫 화면`,
       link: 'mock.co.kr 열기',
     },
@@ -250,7 +250,7 @@ const ko = {
     what: [
       { t: 'FDE 방식의 AI 업무 자동화', d: `고객 업무를 현장에서 진단하고, 업무 하나를 ${P} 위에 옮겨 실제 데이터로 검증 운영한 뒤 운영 기준과 함께 인계합니다.` },
       { t: P, d: `안전하면서 지켜볼 수 있는 범용 에이전트 실행 시스템입니다. 오픈소스 Paperclip을 기반으로 미션 중심 실행, 산출물 게이트, 검토 루프, 사람 결재, 권한과 예산 통제를 더해 확장했습니다. MIT 라이선스이며, 현재 ${links.repoName} 저장소에서 ${P}로 이름을 바꾸고 있습니다.` },
-      { t: '운영 사례', d: `${P} 위의 워크플로가 AI 뉴스 사이트 mock.co.kr의 글을 매일 리서치하고 작성해 발행합니다. 2026년 6월부터 1,762편이 발행되었습니다(사이트맵 기준, 12월 26일).` },
+      { t: '운영 사례', d: `${P} 위의 워크플로가 AI 뉴스 사이트 mock.co.kr의 글을 매일 리서치하고 작성해 발행합니다. 2026년 6월부터 1,795편이 발행되었습니다(사이트맵 기준, 12월 29일).` },
     ],
     techTitle: '기술',
     tech: 'TypeScript (React, Node.js), PostgreSQL, 워크플로 DAG 실행 엔진, 에이전트 어댑터(Claude Code, Codex, Gemini 등), S3 호환 산출물 저장소, Docker, GitHub Actions, Oracle Cloud, Cloudflare',
@@ -342,8 +342,8 @@ const en: typeof ko = {
     title: 'I run my own business on it first',
     lead: `Daily operations, not demo scripts. Market briefings, proposals, sales intake, news publishing and tax knowledge work run on ${P}.`,
     media: {
-      title: '1,762 posts on mock.co.kr since June 2026',
-      note: 'Sitemap count on December 26, 2026; the earliest post is dated June 10. A workflow researches, writes and publishes daily.',
+      title: '1,795 posts on mock.co.kr since June 2026',
+      note: 'Sitemap count on December 29, 2026; the earliest post is dated June 10. A workflow researches, writes and publishes daily.',
       alt: `Front page of mock.co.kr, the AI news site a ${P} workflow publishes every day`,
       link: 'Open mock.co.kr',
     },
@@ -488,7 +488,7 @@ const en: typeof ko = {
     what: [
       { t: 'AI workflow automation, the FDE way', d: `We diagnose client work on site, move one workflow onto ${P}, run and verify it on real data, then hand it over with its operating rules.` },
       { t: P, d: `A safe, watchable, general purpose agent execution system. It extends the open source Paperclip base with mission centred execution, work product gates, review loops, human approval, and permission and budget controls. It is MIT licensed and currently lives in the ${links.repoName} repository while it is renamed to ${P}.` },
-      { t: 'In production', d: `A ${P} workflow researches, writes and publishes articles for the AI news site mock.co.kr every day. It has published 1,762 posts since June 2026 (sitemap count, December 26, 2026).` },
+      { t: 'In production', d: `A ${P} workflow researches, writes and publishes articles for the AI news site mock.co.kr every day. It has published 1,795 posts since June 2026 (sitemap count, December 29, 2026).` },
     ],
     techTitle: 'Technology',
     tech: 'TypeScript (React, Node.js), PostgreSQL, a workflow DAG execution engine, agent adapters (Claude Code, Codex, Gemini and more), S3 compatible work product storage, Docker, GitHub Actions, Oracle Cloud, Cloudflare',

@@ -72,8 +72,8 @@ TypeScript (React, Node.js), PostgreSQL, 워크플로 DAG 실행 엔진, 에이�
 ## Production case: mock.co.kr
 
 - paperwork 위의 워크플로가 AI 뉴스 사이트 mock.co.kr의 글을 매일 리서치하고 작성해 발행합니다.
-- Figure stated on the live pages: "mock.co.kr에 2026년 6월부터 1,762편을 발행했습니다. 2026년 12월 26일 사이트맵 기준이며, 가장 이른 글은 6월 10일자입니다." (EN: "1,762 posts on mock.co.kr since June 2026. Sitemap count on December 26, 2026; the earliest post is dated June 10.")
-- Current sitemap count, verified 2026-12-26: https://mock.co.kr/public/sitemap.xml lists 1,762 article URLs (운영 매뉴얼 1,044, 개념 정리 272, 테크 스카웃 180, 테크 뉴스 177, 테크블로그 89). The pages carry the same 1,762 count, verified 2026-12-26.
+- Figure stated on the live pages: "mock.co.kr에 2026년 6월부터 1,795편을 발행했습니다. 2026년 12월 29일 사이트맵 기준이며, 가장 이른 글은 6월 10일자입니다." (EN: "1,795 posts on mock.co.kr since June 2026. Sitemap count on December 29, 2026; the earliest post is dated June 10.")
+- Current sitemap count, verified 2026-12-29: https://mock.co.kr/public/sitemap.xml lists 1,795 article URLs (운영 매뉴얼 1,068, 개념 정리 274, 테크 스카웃 183, 테크 뉴스 180, 테크블로그 90). The pages carry the same 1,795 count, verified 2026-12-29.
 - mock.co.kr describes itself as: 기술 뉴스·AI 운영 매뉴얼·테크블로그 아카이브 | MANUAL ONBOARDING (mock.co.kr). Operator stated on https://mock.co.kr/privacy: 인사이트플로(InsightFlo).
 - Other internal operations on paperwork: 시장 브리핑, 제안서, 영업 접수, 뉴스 발행, 세무 지식 정리.
 
