@@ -1,0 +1,137 @@
+---
+// FDE·AI 업무 자동화 서비스 독립 페이지 (ko, en 공용). 새 사실 없이 홈·회사 페이지에 이미 공개된 문구만 재구성합니다.
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../common/Icon.astro';
+import FAQ from '../sections/FAQ.astro';
+import Contact from '../sections/Contact.astro';
+import { faqPageSchema } from '../../lib/schema';
+import { useTranslations, links, PRODUCT, defaultLang, type Lang } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale as Lang) ?? defaultLang;
+const t = useTranslations(lang);
+type Item = { t: string; d: string };
+type Faq = { q: string; a: string };
+
+const what = (t('company.what') as Item[])[0];
+const steps: Item[] = t('how.steps');
+const faq: Faq[] = t('faq.items');
+const support = [0, 1, 7, 3, 4].map((i) => faq[i]);
+const cost = faq[5];
+const media = t('proof.media');
+const projects = t('profile.projects');
+const head: string[] = t('profile.projectsHead');
+const newTab = t('newTab');
+---
+
+<Layout title={`${what.t} | InsightFlo`} description={what.d} schema={[faqPageSchema(lang, faq)]}>
+  <article class="mx-auto max-w-page px-6 pt-32 pb-16 sm:px-8 lg:pb-24">
+    <header class="max-w-3xl">
+      <p class="text-sm font-medium text-stamp">{t('nav.how')}</p>
+      <h1 class="h-display mt-3 text-4xl sm:text-5xl">{what.t}</h1>
+      <p class="t-lead mt-6">{t('how.lead')}</p>
+      <p class="mt-4 text-ink-2">{what.d}</p>
+      <figure class="mt-10">
+        <figcaption class="text-sm font-medium text-ink-2">{t('how.askLabel')}</figcaption>
+        <blockquote class="mt-3 text-2xl font-bold leading-9 tracking-tight">“{t('how.ask')}”</blockquote>
+      </figure>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={`mailto:${links.email}?subject=${encodeURIComponent(t('contact.mailSubject'))}&body=${encodeURIComponent(t('contact.mailBody'))}`}>
+          <Icon name="mail" />
+          {t('contact.cta')}
+        </a>
+        <a class="btn btn-ghost" href={lang === 'en' ? '/en/paperwork/' : '/paperwork/'}>{t('pages.paperworkLink')}</a>
+      </div>
+    </header>
+
+    <section id="steps" class="mt-20 border-t border-line pt-12" aria-labelledby="steps-title">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-5">
+          <h2 id="steps-title" class="h-section">{t('how.stepsLabel')}</h2>
+        </div>
+        <ol class="divide-y divide-line border-y border-line lg:col-span-6 lg:col-start-7" aria-label={t('how.stepsLabel')}>
+          {steps.map((s, i) => (
+            <li class="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 py-6">
+              <span class="pt-1 text-sm font-medium tabular-nums text-ink-2">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="text-xl font-semibold leading-7">{s.t}</h3>
+                <p class="mt-2 text-ink-2">{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="mt-12 max-w-3xl rounded-2xl bg-sheet p-8 hairline sm:p-10">
+        <h3 class="text-xl font-semibold">{t('pages.cost')}</h3>
+        <p class="mt-4 text-ink-2">{cost.a}</p>
+        <p class="mt-4 text-sm leading-6 text-ink-2">{t('contact.sub')}</p>
+      </div>
+    </section>
+
+    <section id="support" class="mt-16 border-t border-line pt-12" aria-labelledby="support-title">
+      <h2 id="support-title" class="h-section">{t('pages.support')}</h2>
+      <dl class="mt-10 divide-y divide-line border-y border-line">
+        {support.map((item) => (
+          <div class="py-6">
+            <dt class="text-lg font-semibold leading-7">{item.q}</dt>
+            <dd class="mt-2 text-ink-2">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="cases" class="mt-16 border-t border-line pt-12" aria-labelledby="cases-title">
+      <div class="max-w-3xl">
+        <h2 id="cases-title" class="h-section">{t('pages.cases')}</h2>
+        <p class="t-lead mt-6">{t('proof.lead')}</p>
+      </div>
+      <article class="hairline mt-12 rounded-2xl bg-sheet p-6 sm:p-8 lg:max-w-2xl">
+        <img
+          src="/images/mock-co-kr.webp"
+          width="1280"
+          height="800"
+          alt={media.alt}
+          loading="lazy"
+          decoding="async"
+          class="h-auto w-full rounded-xs"
+        />
+        <h3 class="mt-8 text-2xl font-bold leading-8 tracking-tight">{media.title}</h3>
+        <p class="mt-2 text-sm leading-6 text-ink-2">{media.note}</p>
+        <a class="link mt-6 inline-block text-sm font-medium" href={links.mock} target="_blank" rel="noopener noreferrer">
+          {media.link}<span class="sr-only"> ({newTab})</span>
+        </a>
+      </article>
+
+      <h3 class="mt-20 text-xl font-semibold">{t('profile.projectsTitle')}</h3>
+      <div class="form-sheet mt-6">
+        <div class="register-head hidden grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_7rem] gap-6 px-6 py-3 text-sm font-semibold md:grid" aria-hidden="true">
+          {head.map((h) => <span>{h}</span>)}
+        </div>
+        <ul role="list">
+          {projects.map((p) => (
+            <li class="register-row grid gap-2 px-6 py-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_7rem] md:gap-6">
+              <div>
+                <h4 class="text-lg font-semibold leading-7">{p.name}</h4>
+                <p class="text-sm text-ink-2">{p.client}</p>
+              </div>
+              <div class="text-ink-2">
+                <p>{p.what}</p>
+                {p.url && (
+                  <a class="link mt-2 inline-block text-sm font-medium text-ink" href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.linkLabel}<span class="sr-only"> ({newTab})</span>
+                  </a>
+                )}
+              </div>
+              <span class="text-sm font-semibold md:pt-1">{p.status}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="mt-12 max-w-3xl text-ink-2">
+        {t('contact.assure')}
+      </p>
+    </section>
+  </article>
+
+  <FAQ />
+  <Contact />
+</Layout>

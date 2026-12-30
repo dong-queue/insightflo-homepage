@@ -9,22 +9,13 @@ import HowWeWork from '../sections/HowWeWork.astro';
 import Profile from '../sections/Profile.astro';
 import FAQ from '../sections/FAQ.astro';
 import Contact from '../sections/Contact.astro';
+import { faqPageSchema } from '../../lib/schema';
 import { useTranslations, defaultLang, type Lang } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale as Lang) ?? defaultLang;
 const t = useTranslations(lang);
 const items: { q: string; a: string }[] = t('faq.items');
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  inLanguage: lang,
-  mainEntity: items.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  })),
-};
+const faqSchema = faqPageSchema(lang, items);
 ---
 
 <Layout title={t('meta.homeTitle')} description={t('meta.homeDescription')} schema={[faqSchema]}>

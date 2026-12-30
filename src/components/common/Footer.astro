@@ -7,6 +7,12 @@ const lang = (Astro.currentLocale as Lang) ?? defaultLang;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 const companyHref = lang === 'en' ? '/en/company/' : '/company/';
+const siteLinks = [
+  { label: t('nav.paperwork'), href: lang === 'en' ? '/en/paperwork/' : '/paperwork/' },
+  { label: t('company.what')[0].t, href: lang === 'en' ? '/en/services/fde-ai-automation/' : '/services/fde-ai-automation/' },
+  { label: t('footer.company'), href: companyHref },
+  { label: t('footer.privacy'), href: '/privacy/' },
+];
 const channels = [
   { label: 'GitHub', href: links.github },
   { label: 'LinkedIn', href: links.linkedin },
@@ -28,8 +34,9 @@ const channels = [
       <nav class="lg:col-span-2" aria-labelledby="footer-site">
         <h2 id="footer-site" class="text-sm font-semibold">{t('footer.siteTitle')}</h2>
         <ul class="mt-4 space-y-3 text-ink-2" role="list">
-          <li><a class="link" href={companyHref}>{t('footer.company')}</a></li>
-          <li><a class="link" href="/privacy/">{t('footer.privacy')}</a></li>
+          {siteLinks.map((c) => (
+            <li><a class="link" href={c.href}>{c.label}</a></li>
+          ))}
         </ul>
       </nav>
 

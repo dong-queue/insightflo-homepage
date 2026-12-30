@@ -256,6 +256,15 @@ const ko = {
     tech: 'TypeScript (React, Node.js), PostgreSQL, 워크플로 DAG 실행 엔진, 에이전트 어댑터(Claude Code, Codex, Gemini 등), S3 호환 산출물 저장소, Docker, GitHub Actions, Oracle Cloud, Cloudflare',
     back: '홈으로 돌아가기',
   },
+  // 독립 페이지(제품·서비스) 공통 라벨. 본문은 홈·회사 페이지 문구를 재구성합니다.
+  pages: {
+    features: '기능',
+    support: '지원 조건',
+    cost: '비용과 기간',
+    cases: '운영 사례',
+    paperworkLink: `${P} 제품 페이지`,
+    fdeLink: 'FDE 서비스 페이지',
+  },
   notFound: {
     title: '페이지를 찾을 수 없습니다',
     desc: '주소가 바뀌었거나 없는 페이지입니다.',
@@ -493,6 +502,14 @@ const en: typeof ko = {
     techTitle: 'Technology',
     tech: 'TypeScript (React, Node.js), PostgreSQL, a workflow DAG execution engine, agent adapters (Claude Code, Codex, Gemini and more), S3 compatible work product storage, Docker, GitHub Actions, Oracle Cloud, Cloudflare',
     back: 'Back to home',
+  },
+  pages: {
+    features: 'Features',
+    support: 'Support conditions',
+    cost: 'Cost and timeline',
+    cases: 'Production case',
+    paperworkLink: `${P} product page`,
+    fdeLink: 'FDE service page',
   },
   notFound: {
     title: 'Page not found',

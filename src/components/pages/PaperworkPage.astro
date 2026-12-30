@@ -1,0 +1,186 @@
+---
+// paperwork 제품 독립 페이지 (ko, en 공용). 새 사실 없이 홈·회사 페이지에 이미 공개된 문구만 재구성합니다.
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../common/Icon.astro';
+import FAQ from '../sections/FAQ.astro';
+import Contact from '../sections/Contact.astro';
+import { faqPageSchema } from '../../lib/schema';
+import { useTranslations, links, PRODUCT, defaultLang, type Lang } from '../../i18n/ui';
+
+const lang = (Astro.currentLocale as Lang) ?? defaultLang;
+const t = useTranslations(lang);
+type Item = { t: string; d: string };
+type Faq = { q: string; a: string };
+
+const what = (t('company.what') as Item[])[1];
+const flow: { t: string; d: string; gate: string }[] = t('paperwork.flow');
+const pillars: Item[] = t('paperwork.pillars');
+const faq: Faq[] = t('faq.items');
+const support = [1, 2, 3, 4, 6].map((i) => faq[i]);
+const cost = faq[5];
+const steps: Item[] = t('how.steps');
+const receipt = t('hero.receipt');
+const rows: { k: string; v: string; hold: boolean }[] = receipt.rows;
+const media = t('proof.media');
+const newTab = t('newTab');
+---
+
+<Layout title={`${what.t} | InsightFlo`} description={what.d} schema={[faqPageSchema(lang, faq)]}>
+  <article class="mx-auto max-w-page px-6 pt-32 pb-16 sm:px-8 lg:pb-24">
+    <header class="max-w-3xl">
+      <p class="text-sm font-medium text-stamp">{t('nav.paperwork')}</p>
+      <h1 class="h-display mt-3 text-4xl sm:text-5xl">{what.t}</h1>
+      <p class="t-lead mt-6">{what.d}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={`mailto:${links.email}?subject=${encodeURIComponent(t('contact.mailSubject'))}&body=${encodeURIComponent(t('contact.mailBody'))}`}>
+          <Icon name="mail" />
+          {t('contact.cta')}
+        </a>
+        <a class="btn btn-ghost" href={links.repo} target="_blank" rel="noopener noreferrer">
+          {t('paperwork.repoLink')}<span class="sr-only"> ({newTab})</span>
+        </a>
+        <a class="btn btn-ghost" href={links.intro} target="_blank" rel="noopener noreferrer">
+          {t('paperwork.introLink')}<span class="sr-only"> ({newTab})</span>
+        </a>
+      </div>
+    </header>
+
+    <section id="features" class="mt-20 border-t border-line pt-12" aria-labelledby="features-title">
+      <h2 id="features-title" class="h-section">{t('pages.features')}</h2>
+      <p class="t-lead mt-6">{t('paperwork.lead')}</p>
+      <ul class="form-sheet form-grid mt-10" role="list" aria-label={t('paperwork.pillarsLabel')}>
+        {pillars.map((p) => (
+          <li class="form-cell">
+            <h3 class="form-head">{p.t}</h3>
+            <p class="form-body">{p.d}</p>
+          </li>
+        ))}
+      </ul>
+      <h3 class="mt-16 text-xl font-semibold">{t('paperwork.flowLabel')}</h3>
+      <div class="flow mt-6">
+        <ol class="flow-steps" aria-label={t('paperwork.flowLabel')}>
+          {flow.map((s, i) => (
+            <li class="flow-step" data-gate={s.gate || undefined}>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium tabular-nums text-ink-2">{String(i + 1).padStart(2, '0')}</span>
+                {s.gate === 'check' && <Icon name="check" size={16} class="text-ink" />}
+                {s.gate === 'human' && <Icon name="user" size={16} class="text-stamp" />}
+              </div>
+              <h4 class:list={['mt-3 text-base font-semibold leading-6', s.gate === 'human' && 'text-stamp']}>{s.t}</h4>
+              <p class="mt-1 text-sm leading-6 text-ink-2">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="flow-loop">
+          <span class="flow-loop-line" aria-hidden="true"></span>
+          <span class="flow-loop-head" aria-hidden="true"><Icon name="chevron-up" size={14} /></span>
+          <Icon name="loop" size={16} class="flow-loop-icon shrink-0" />
+          <span class="flow-loop-text">{t('paperwork.loop')}</span>
+        </p>
+      </div>
+      <p class="mt-12 max-w-3xl text-sm leading-6 text-ink-2">
+        {t('paperwork.repoNote')}
+        <span class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+          <a class="link font-medium text-ink" href={links.repo} target="_blank" rel="noopener noreferrer">
+            {t('paperwork.repoLink')}<span class="sr-only"> ({newTab})</span>
+          </a>
+          <a class="link font-medium text-ink" href={links.intro} target="_blank" rel="noopener noreferrer">
+            {t('paperwork.introLink')}<span class="sr-only"> ({newTab})</span>
+          </a>
+        </span>
+      </p>
+    </section>
+
+    <section id="tech" class="mt-16 border-t border-line pt-12" aria-labelledby="tech-title">
+      <h2 id="tech-title" class="h-section">{t('company.techTitle')}</h2>
+      <p class="mt-6 max-w-3xl text-ink-2">{t('company.tech')}</p>
+    </section>
+
+    <section id="support" class="mt-16 border-t border-line pt-12" aria-labelledby="support-title">
+      <h2 id="support-title" class="h-section">{t('pages.support')}</h2>
+      <dl class="mt-10 divide-y divide-line border-y border-line">
+        {support.map((item) => (
+          <div class="py-6">
+            <dt class="text-lg font-semibold leading-7">{item.q}</dt>
+            <dd class="mt-2 text-ink-2">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="cases" class="mt-16 border-t border-line pt-12" aria-labelledby="cases-title">
+      <div class="max-w-3xl">
+        <h2 id="cases-title" class="h-section">{t('pages.cases')}</h2>
+        <p class="t-lead mt-6">{t('proof.lead')}</p>
+      </div>
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        <article class="hairline rounded-2xl bg-sheet p-6 sm:p-8">
+          <img
+            src="/images/mock-co-kr.webp"
+            width="1280"
+            height="800"
+            alt={media.alt}
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full rounded-xs"
+          />
+          <h3 class="mt-8 text-2xl font-bold leading-8 tracking-tight">{media.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-ink-2">{media.note}</p>
+          <a class="link mt-6 inline-block text-sm font-medium" href={links.mock} target="_blank" rel="noopener noreferrer">
+            {media.link}<span class="sr-only"> ({newTab})</span>
+          </a>
+        </article>
+        <article class="hairline rounded-2xl bg-sheet p-6 sm:p-8">
+          <p class="text-sm font-medium text-ink-2">{receipt.label}</p>
+          <h3 class="mt-1 text-2xl font-bold leading-8 tracking-tight">{receipt.title}</h3>
+          <p class="mt-2 text-sm leading-6 text-ink-2">{receipt.date}</p>
+          <table class="mt-6 w-full text-sm">
+            <tbody>
+              {rows.map((row) => (
+                <tr class="border-b border-line">
+                  <th scope="row" class="py-3 text-left font-normal">{row.k}</th>
+                  <td class="t-num py-3 text-right">
+                    {row.v}
+                    {row.hold && <span class="ml-2 font-sans text-stamp">{receipt.stamp.join(' ')}</span>}
+                  </td>
+                </tr>
+              ))}
+              <tr class="font-bold">
+                <th scope="row" class="py-3 text-left">{receipt.total.k}</th>
+                <td class="t-num py-3 text-right">{receipt.total.v}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="mt-6 text-sm leading-6 text-ink-2">{receipt.note}</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="steps" class="mt-16 border-t border-line pt-12" aria-labelledby="steps-title">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-5">
+          <h2 id="steps-title" class="h-section">{t('how.stepsLabel')}</h2>
+          <p class="t-lead mt-6">{t('how.lead')}</p>
+        </div>
+        <ol class="divide-y divide-line border-y border-line lg:col-span-6 lg:col-start-7" aria-label={t('how.stepsLabel')}>
+          {steps.map((s, i) => (
+            <li class="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 py-6">
+              <span class="pt-1 text-sm font-medium tabular-nums text-ink-2">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="text-xl font-semibold leading-7">{s.t}</h3>
+                <p class="mt-2 text-ink-2">{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="mt-12 rounded-2xl bg-sheet p-8 hairline sm:p-10">
+        <h3 class="text-xl font-semibold">{t('pages.cost')}</h3>
+        <p class="mt-4 text-ink-2">{cost.a}</p>
+      </div>
+    </section>
+  </article>
+
+  <FAQ />
+  <Contact />
+</Layout>

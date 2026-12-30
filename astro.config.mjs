@@ -14,6 +14,10 @@ const pageEntries = {
   '/company/': 'src/pages/company.astro',
   '/en/': 'src/pages/en/index.astro',
   '/en/company/': 'src/pages/en/company.astro',
+  '/paperwork/': 'src/pages/paperwork.astro',
+  '/en/paperwork/': 'src/pages/en/paperwork.astro',
+  '/services/fde-ai-automation/': 'src/pages/services/fde-ai-automation.astro',
+  '/en/services/fde-ai-automation/': 'src/pages/en/services/fde-ai-automation.astro',
   '/privacy/': 'src/pages/privacy.astro',
 };
 
@@ -75,6 +79,11 @@ export default defineConfig({
   site: 'https://insightflo.si',
   integrations: [
     sitemap({
+      // 사이트맵에도 한/영 대안 링크(xhtml:link)를 넣어 <head>의 hreflang과 같게 합니다.
+      i18n: {
+        defaultLocale: 'ko',
+        locales: { ko: 'ko', en: 'en' },
+      },
       serialize(item) {
         const entry = entryForPath(new URL(item.url).pathname);
         if (!entry) return item;
