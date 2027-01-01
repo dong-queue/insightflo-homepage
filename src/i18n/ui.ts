@@ -264,6 +264,8 @@ const ko = {
     cases: '운영 사례',
     paperworkLink: `${P} 제품 페이지`,
     fdeLink: 'FDE 서비스 페이지',
+    paperworkTitle: `${P} | 범용 에이전트 실행 시스템 | InsightFlo`,
+    paperworkDescription: `안전하면서 지켜볼 수 있는 범용 에이전트 실행 시스템. 미션 중심 실행, 산출물 게이트, 검토 루프, 사람 결재, 권한과 예산 통제를 제공합니다.`,
   },
   notFound: {
     title: '페이지를 찾을 수 없습니다',
@@ -510,6 +512,8 @@ const en: typeof ko = {
     cases: 'Production case',
     paperworkLink: `${P} product page`,
     fdeLink: 'FDE service page',
+    paperworkTitle: `${P} | General purpose agent execution system | InsightFlo`,
+    paperworkDescription: `A general purpose agent execution system with mission centred execution, work product gates, review loops, human approval, and permission and budget controls.`,
   },
   notFound: {
     title: 'Page not found',

@@ -9,7 +9,8 @@ const t = useTranslations(lang);
 const home = homePath(lang);
 const other: Lang = lang === 'ko' ? 'en' : 'ko';
 const is404 = /^\/404(\.html)?\/?$/.test(Astro.url.pathname);
-const switchHref = is404 ? homePath(other) : alternatePath(Astro.url.pathname, other);
+const isPrivacy = /^\/privacy\/?$/.test(Astro.url.pathname);
+const switchHref = is404 || isPrivacy ? homePath(other) : alternatePath(Astro.url.pathname, other);
 
 const items = [
   { id: 'paperwork', label: t('nav.paperwork') },

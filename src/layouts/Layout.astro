@@ -20,6 +20,7 @@ const desc: string = description ?? t('meta.homeDescription');
 
 const site = Astro.site ?? new URL('https://insightflo.si');
 const base = (Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/').replace(/\/?$/, '/');
+const hasEnglish = base !== '/privacy/';
 const koHref = new URL(base, site).href;
 const enHref = new URL('/en' + (base === '/' ? '/' : base), site).href;
 const canonical = new URL(Astro.url.pathname, site).href;
@@ -93,7 +94,7 @@ const jsonLd = {
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <link rel="alternate" hreflang="ko" href={koHref} />
-    <link rel="alternate" hreflang="en" href={enHref} />
+    {hasEnglish && <link rel="alternate" hreflang="en" href={enHref} />}
     <link rel="alternate" hreflang="x-default" href={koHref} />
 
     <meta property="og:title" content={title} />
